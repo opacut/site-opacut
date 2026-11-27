@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: #f8fafc;
+  color: #1e293b;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+textarea {
+  font-family: monospace;
+  height: 180px;
+  resize: vertical;
+}
+
+/* Buttons & Toolbars */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.insert-toolbar {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+button {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+button.secondary {
+  background: #64748b;
+}
+
+button.secondary:hover {
+  background: #475569;
+}
+
+button.btn-sm {
+  padding: 4px 8px;
+}
+
+button.btn-danger {
+  background: #dc2626;
+}
+
+button.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.secondary-select {
+  background: #64748b;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  width: auto;
+}
+
+.secondary-select:hover {
+  background: #475569;
+}
+
+.secondary-select option {
+  background: #fff;
+  color: #1e293b;
+}
+
+/* Selected-Note Floating Toolbar */
+.note-editor-bar {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+}
+
+.note-editor-bar.active {
+  display: flex;
+}
+
+.selected-note-badge {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.selected-note-badge code {
+  background: #fff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid #cbd5e1;
+}
+
+.control-group {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.control-group-label {
+  font-size: 11px;
+  color: #475569;
+  font-weight: 600;
+}
+
+.ml-auto {
+  margin-left: auto;
+}
+
+/* Score Canvas & Guide */
+#score-view {
+  overflow-x: auto;
+  min-height: 250px;
+  border: 1px dashed #e2e8f0;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.cheat-sheet {
+  margin-top: 15px;
+  padding: 10px;
+  background: #f1f5f9;
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Print / Export PDF */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  #score-view,
+  #score-view * {
+    visibility: visible;
+  }
+
+  #score-view {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    border: none;
+    padding: 0;
+  }
+
+  #audio-controls,
+  .note-editor-bar,
+  .panel:not(:has(#score-view)) {
+    display: none !important;
+  }
+}
