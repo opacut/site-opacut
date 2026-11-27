@@ -16,9 +16,30 @@ class SheetMusicEditor {
     this.files = new FileManager(this);
 
     this.bindEvents();
+    this.initTheme();
     this.files.loadFromBrowser();
     this.render();
     this.render();
+  }
+
+  initTheme() {
+    const savedTheme = localStorage.getItem("sheet_music_theme") || "light";
+    this.applyTheme(savedTheme);
+
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      this.applyTheme(next);
+      localStorage.setItem("sheet_music_theme", next);
+    });
+  }
+
+  applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    const btn = document.getElementById("btn-theme");
+    if (btn) {
+      btn.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+    }
   }
 
   bindEvents() {

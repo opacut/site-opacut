@@ -1,3 +1,31 @@
+:root {
+  --bg-page: #f8fafc;
+  --bg-panel: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --bg-toolbar: #eff6ff;
+  --border-main: #cbd5e1;
+  --border-dashed: #e2e8f0;
+  --border-toolbar: #bfdbfe;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --text-accent: #1e3a8a;
+  --score-ink: #0f172a;
+}
+
+[data-theme="dark"] {
+  --bg-page: #0f172a;
+  --bg-panel: #1e293b;
+  --bg-subtle: #334155;
+  --bg-toolbar: #1e3a8a;
+  --border-main: #475569;
+  --border-dashed: #334155;
+  --border-toolbar: #3b82f6;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-accent: #dbeafe;
+  --score-ink: #f8fafc;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,8 +34,9 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   margin: 0;
   padding: 20px;
-  background: #f8fafc;
-  color: #1e293b;
+  background: var(--bg-page);
+  color: var(--text-main);
+  transition: background 0.2s, color 0.2s;
 }
 
 .container {
@@ -19,10 +48,10 @@ body {
 }
 
 .panel {
-  background: #fff;
+  background: var(--bg-panel);
   padding: 20px;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .form-row {
@@ -47,7 +76,9 @@ select,
 textarea {
   width: 100%;
   padding: 8px;
-  border: 1px solid #cbd5e1;
+  background: var(--bg-panel);
+  color: var(--text-main);
+  border: 1px solid var(--border-main);
   border-radius: 4px;
   font-size: 14px;
 }
@@ -123,8 +154,8 @@ button.btn-danger:hover {
 }
 
 .secondary-select option {
-  background: #fff;
-  color: #1e293b;
+  background: var(--bg-panel);
+  color: var(--text-main);
 }
 
 /* Selected-Note Floating Toolbar */
@@ -135,8 +166,8 @@ button.btn-danger:hover {
   gap: 12px;
   margin-bottom: 12px;
   padding: 10px 12px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: var(--bg-toolbar);
+  border: 1px solid var(--border-toolbar);
   border-radius: 6px;
 }
 
@@ -147,14 +178,15 @@ button.btn-danger:hover {
 .selected-note-badge {
   font-size: 13px;
   font-weight: 600;
-  color: #1e3a8a;
+  color: var(--text-accent);
 }
 
 .selected-note-badge code {
-  background: #fff;
+  background: var(--bg-panel);
+  color: var(--text-main);
   padding: 2px 6px;
   border-radius: 3px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border-main);
 }
 
 .control-group {
@@ -165,7 +197,7 @@ button.btn-danger:hover {
 
 .control-group-label {
   font-size: 11px;
-  color: #475569;
+  color: var(--text-muted);
   font-weight: 600;
 }
 
@@ -177,22 +209,51 @@ button.btn-danger:hover {
 #score-view {
   overflow-x: auto;
   min-height: 250px;
-  border: 1px dashed #e2e8f0;
+  border: 1px dashed var(--border-dashed);
   border-radius: 4px;
   padding: 10px;
+}
+
+/* Invert SVG staff lines, clefs, text, and note heads in dark mode */
+#score-view svg {
+  color: var(--score-ink);
+}
+
+#score-view svg path,
+#score-view svg rect,
+#score-view svg text {
+  fill: currentColor;
+}
+
+#score-view svg path[stroke] {
+  stroke: currentColor;
+}
+
+/* Keep selected note bright red in both themes */
+#score-view .note-selected,
+#score-view .note-selected path {
+  fill: #ef4444 !important;
 }
 
 .cheat-sheet {
   margin-top: 15px;
   padding: 10px;
-  background: #f1f5f9;
+  background: var(--bg-subtle);
   border-radius: 4px;
   font-size: 12px;
   line-height: 1.5;
 }
 
-/* Print / Export PDF */
+/* Print / Export PDF (Always forces black ink on white paper) */
 @media print {
+  [data-theme="dark"] {
+    --score-ink: #000000;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
   body * {
     visibility: hidden;
   }
