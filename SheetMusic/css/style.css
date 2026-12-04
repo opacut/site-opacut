@@ -230,9 +230,23 @@ button.btn-danger:hover {
 }
 
 /* Keep selected note bright red in both themes */
+/* Keep selected note bright red in both themes */
+#score-view .abcjs-note_selected,
+#score-view .abcjs-note_selected *,
 #score-view .note-selected,
-#score-view .note-selected path {
+#score-view .note-selected * {
   fill: #ef4444 !important;
+  stroke: #ef4444 !important;
+}
+
+@media print {
+  #score-view .abcjs-note_selected,
+  #score-view .abcjs-note_selected *,
+  #score-view .note-selected,
+  #score-view .note-selected * {
+    fill: #000 !important;
+    stroke: #000 !important;
+  }
 }
 
 .cheat-sheet {
@@ -245,36 +259,49 @@ button.btn-danger:hover {
 }
 
 /* Print / Export PDF (Always forces black ink on white paper) */
+@page {
+  size: A4 portrait; /* or letter portrait */
+  margin: 14mm;
+}
+
 @media print {
-  [data-theme="dark"] {
-    --score-ink: #000000;
-  }
-
   body {
-    background: #ffffff !important;
+    background: #fff !important;
+    color: #000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
-  body * {
-    visibility: hidden;
+  /* Hide everything except the score sheet */
+  header,
+  .container > .panel:first-child,
+  .panel > h2,
+  #audio-controls,
+  #note-editor-bar {
+    display: none !important;
   }
 
-  #score-view,
-  #score-view * {
-    visibility: visible;
+  .container,
+  .panel {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
   }
 
   #score-view {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    border: none;
-    padding: 0;
+    width: 100% !important;
+    min-height: 0 !important;
+    border: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
   }
 
-  #audio-controls,
-  .note-editor-bar,
-  .panel:not(:has(#score-view)) {
-    display: none !important;
+  #score-view svg {
+    width: 100% !important;
+    height: auto !important;
   }
 }

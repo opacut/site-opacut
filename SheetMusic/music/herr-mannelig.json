@@ -1,0 +1,9 @@
+{
+  "title": "Herr Mannelig",
+  "clef": "treble",
+  "key": "F",
+  "meter": "4/4",
+  "unit_length": "1/4",
+  "tempo": "100",
+  "notes": "z/2 A/2 | A/2B/2A/2G/2 F D/2E/2 | F/2G/2F/2E/2 D D/2E/2 | F F/2F/2 G F/2G/2 | A2 F3/2 \nA/2 | A/2B/2A/2G/2 F D/2E/2 | F/2G/2F/2E/2 D D/2E/2 | F2 G3/4G/4 F/2G/2 | A2 F3/2\nA/2 | A/2B/2A/2G/2 F/2F/2D/2E/2 | F/2G/2F/2E/2 D D/2E/2 | F2 G F/2G/2 | A2 c \nz/2 A/2 | A/2B/2A/2G/2 F D/2E/2 | F/2G/2F/2E/2 D D/2E/2 | [M: 2/4] F/2G/2 G/2F/4E/4 | [M: 4/4] D2 z2 | z z z2 | \n"
+}

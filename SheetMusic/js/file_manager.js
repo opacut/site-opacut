@@ -64,7 +64,28 @@ class FileManager {
 
   exportPdf() {
     this.editor.clearSelection();
-    this.editor.render();
-    window.print();
+
+    const header = this.editor.buildHeader();
+    const notes = this.editor.fields.notes.value;
+    const fullAbc = header + notes;
+
+    // Render wide for print layout
+    ABCJS.renderAbc("score-view", fullAbc, {
+      responsive: "resize",
+      staffwidth: 720,
+      scale: 1.15,
+      add_classes: true
+    });
+
+    const restoreScreenView = () => {
+      this.editor.render();
+      window.removeEventListener("afterprint", restoreScreenView);
+    };
+
+    window.addEventListener("afterprint", restoreScreenView);
+
+    requestAnimationFrame(() => {
+      window.print();
+    });
   }
 }
